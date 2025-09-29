@@ -24,6 +24,9 @@ func main() {
 	// Serve HTML templates
 	r.LoadHTMLGlob("templates/*")
 
+	// Serve static files
+	r.Static("/static", "./static")
+
 	// Serve the home page
 	r.GET("/", func(c *gin.Context) {
 		c.HTML(200, "index.html", nil)
